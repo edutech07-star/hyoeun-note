@@ -48,20 +48,20 @@ export default function ImageUploader({ onImageSelect, previewUrl }: ImageUpload
             alt="업로드된 문제"
             width={600}
             height={400}
-            className="max-h-64 mx-auto object-contain rounded-2xl border-2 border-amber-300"
+            className="max-h-64 mx-auto object-contain rounded-xl border border-yellow-200"
             style={{ width: "auto", height: "auto", maxHeight: "16rem" }}
           />
-          <p className="mt-3 text-xs text-amber-700 font-semibold">
-            🐤 클릭하면 다른 사진으로 바꿀 수 있어요
+          <p className="mt-3 text-xs text-gray-500 font-medium">
+            클릭해서 다른 사진으로 변경
           </p>
         </div>
       ) : (
-        <div className="py-4">
-          <div className="text-6xl mb-3">🐤📸</div>
-          <p className="text-amber-900 text-sm font-bold">
-            문제 사진을 끌어놓거나 <span className="underline text-orange-600">클릭해서 올려요</span>
+        <div className="py-6">
+          <div className="text-4xl mb-3 opacity-80">📸</div>
+          <p className="text-gray-700 text-sm font-semibold">
+            문제 사진을 끌어놓거나 <span className="text-yellow-700 underline underline-offset-2">클릭해서 업로드</span>
           </p>
-          <p className="text-amber-600 text-xs mt-2">JPG · PNG · WEBP 가능</p>
+          <p className="text-gray-400 text-xs mt-2">JPG · PNG · WEBP</p>
         </div>
       )}
     </div>

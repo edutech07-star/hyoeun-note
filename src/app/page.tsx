@@ -23,8 +23,8 @@ export default function Home() {
   }
 
   async function handleGenerate() {
-    if (!subject) { setError("과목을 먼저 골라주세요! 🐤"); return; }
-    if (!imageFile) { setError("문제 사진을 올려주세요! 🐤"); return; }
+    if (!subject) { setError("과목을 먼저 선택해주세요"); return; }
+    if (!imageFile) { setError("문제 사진을 업로드해주세요"); return; }
 
     setLoading(true);
     setError(null);
@@ -51,50 +51,54 @@ export default function Home() {
   const canGenerate = !!subject && !!imageFile && !loading;
 
   return (
-    <main className="min-h-screen px-4 py-10 chick-bg">
+    <main className="min-h-screen px-4 py-12 hanroro-bg">
       <div className="max-w-2xl mx-auto">
         {/* 헤더 */}
-        <div className="text-center mb-10">
-          <div className="chick-face mx-auto mb-3" aria-hidden>
-            <div className="chick-tuft" />
-            <div className="chick-wing left" />
-            <div className="chick-wing right" />
-            <div className="chick-cheek left" />
-            <div className="chick-cheek right" />
-            <div className="chick-eye left" />
-            <div className="chick-eye right" />
-            <div className="chick-beak" />
-            <div className="chick-beak-bottom" />
-            <div className="chick-foot left" />
-            <div className="chick-foot right" />
+        <div className="text-center mb-12">
+          <div className="hanroro-face mx-auto mb-6" aria-hidden>
+            <div className="cat-ear left" />
+            <div className="cat-ear right" />
+            <div className="cat-ear-inner left" />
+            <div className="cat-ear-inner right" />
+            <div className="cat-head" />
+            <div className="cat-eye left" />
+            <div className="cat-eye right" />
+            <div className="cat-nose" />
+            <div className="cat-mouth" />
+            <div className="cat-whisker l1" />
+            <div className="cat-whisker l2" />
+            <div className="cat-whisker r1" />
+            <div className="cat-whisker r2" />
           </div>
-          <h1 className="chick-title text-4xl mb-2">김수현의 오답노트</h1>
-          <p className="text-amber-800 text-sm font-semibold">
-            🐤 문제 사진을 올리면 AI가 삐약삐약~ 비슷한 문제를 만들어줘요!
+          <h1 className="hanroro-title text-4xl mb-3">
+            효은의 <span className="hanroro-title-accent">오답노트</span>
+          </h1>
+          <p className="text-gray-600 text-sm font-medium">
+            문제 사진을 업로드하면 AI가 비슷한 유형의 문제를 만들어드려요
           </p>
         </div>
 
         {/* 과목 선택 */}
-        <section className="chick-card rounded-3xl p-6 mb-5">
-          <h2 className="chick-section-title">🌾 과목 선택</h2>
+        <section className="hanroro-card rounded-2xl p-6 mb-4">
+          <h2 className="hanroro-section-title">과목 선택</h2>
           <SubjectSelector selected={subject} onChange={setSubject} />
         </section>
 
         {/* 이미지 업로드 */}
-        <section className="chick-card rounded-3xl p-6 mb-5">
-          <h2 className="chick-section-title">📸 문제 사진 업로드</h2>
+        <section className="hanroro-card rounded-2xl p-6 mb-4">
+          <h2 className="hanroro-section-title">문제 사진 업로드</h2>
           <ImageUploader onImageSelect={handleImageSelect} previewUrl={previewUrl} />
         </section>
 
         {/* 문제 개수 */}
-        <section className="chick-card rounded-3xl p-6 mb-5">
-          <h2 className="chick-section-title">🔢 생성할 문제 개수</h2>
+        <section className="hanroro-card rounded-2xl p-6 mb-4">
+          <h2 className="hanroro-section-title">생성할 문제 개수</h2>
           <ProblemCountSelector count={count} onChange={setCount} />
         </section>
 
         {/* 오류 메시지 */}
         {error && (
-          <div className="mb-4 p-4 rounded-2xl text-sm text-amber-900 border-2 border-amber-300 bg-amber-50 font-semibold">
+          <div className="mb-4 p-4 rounded-xl text-sm text-gray-800 border border-yellow-300 bg-yellow-50 font-medium">
             {error}
           </div>
         )}
@@ -103,16 +107,16 @@ export default function Home() {
         <button
           onClick={handleGenerate}
           disabled={!canGenerate}
-          className={`chick-btn-main w-full py-5 rounded-full text-lg font-extrabold ${loading ? "loading-peep" : ""}`}
+          className={`hanroro-btn-main w-full py-4 rounded-full text-base font-bold ${loading ? "loading-sway" : ""}`}
         >
-          {loading ? "🐤 삐약삐약~ AI가 문제를 만들고 있어요..." : "🌾 문제 생성하기"}
+          {loading ? "AI가 문제를 만들고 있어요..." : "문제 생성하기"}
         </button>
 
         {/* 결과 */}
         {result && <ResultDisplay result={result} />}
 
-        <footer className="mt-10 text-center text-amber-700 text-xs">
-          🐤 made for 김수현 with love 🌾
+        <footer className="mt-12 text-center text-gray-400 text-xs tracking-wide">
+          made for 효은 · powered by GPT-4o
         </footer>
       </div>
     </main>

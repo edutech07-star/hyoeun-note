@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "김수현의 오답노트 🐤",
-  description: "AI가 문제 사진을 분석하고 유사 문제를 만들어주는 김수현만의 귀여운 오답노트",
+  title: "효은의 오답노트 🌸",
+  description: "AI가 문제 사진을 분석하고 유사 문제를 만들어주는 효은이만의 한로로 오답노트",
 };
 
 export default function RootLayout({

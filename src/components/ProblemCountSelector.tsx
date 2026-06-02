@@ -10,12 +10,12 @@ interface ProblemCountSelectorProps {
 export default function ProblemCountSelector({ count, onChange }: ProblemCountSelectorProps) {
   return (
     <div className="flex items-center gap-3 flex-wrap justify-center">
-      <span className="text-amber-900 text-sm font-bold">유사 문제 개수 🐤</span>
+      <span className="text-gray-600 text-sm font-medium">유사 문제 개수</span>
       {COUNTS.map((n) => (
         <button
           key={n}
           onClick={() => onChange(n)}
-          className={`chick-btn w-14 h-12 rounded-2xl text-sm font-extrabold ${count === n ? "chick-btn-active" : ""}`}
+          className={`hanroro-btn w-14 h-11 rounded-xl text-sm font-bold ${count === n ? "hanroro-btn-active" : ""}`}
         >
           {n}개
         </button>

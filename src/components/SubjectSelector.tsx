@@ -17,17 +17,17 @@ interface SubjectSelectorProps {
 
 export default function SubjectSelector({ selected, onChange }: SubjectSelectorProps) {
   return (
-    <div className="grid grid-cols-3 sm:grid-cols-5 gap-3">
+    <div className="grid grid-cols-3 sm:grid-cols-5 gap-2">
       {SUBJECTS.map(({ name, emoji }) => (
         <button
           key={name}
           onClick={() => onChange(name)}
-          className={`chick-btn px-3 py-3 rounded-2xl text-sm flex flex-col items-center gap-1 ${
-            selected === name ? "chick-btn-active" : ""
+          className={`hanroro-btn px-3 py-3 rounded-xl text-sm flex flex-col items-center gap-1 ${
+            selected === name ? "hanroro-btn-active" : ""
           }`}
         >
-          <span className="text-2xl leading-none">{emoji}</span>
-          <span>{name}</span>
+          <span className="text-xl leading-none">{emoji}</span>
+          <span className="text-xs">{name}</span>
         </button>
       ))}
     </div>
